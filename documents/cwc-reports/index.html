@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121214">
+<title>Document Repository</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --page: #121214;
+  --card: #1e1e24;
+  --border: #30303a;
+  --muted: #a1a1aa;
+  --accent: #60a5fa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  background: var(--page);
+  color: #e4e4e7;
+  font-family: system-ui, sans-serif;
+}
+
+#repository {
+  width: 100%;
+  max-width: 1050px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.header {
+  padding: 22px;
+  margin-bottom: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 4vw, 30px);
+}
+
+.header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* SEARCH */
+
+.search-box { margin-bottom: 18px; }
+
+.search-box input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  color: white;
+  font: inherit;
+}
+
+.search-box input:focus { border-color: var(--accent); }
+
+/* DOCUMENTS */
+
+.section-label {
+  display: block;
+  margin: 22px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.document-list {
+  display: grid;
+  gap: 12px;
+}
+
+.document-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 17px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: border-color .2s, transform .2s;
+}
+
+.document-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.document-icon {
+  flex: 0 0 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #252b37;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.document-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.document-info h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.document-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.document-action {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  background: rgba(59,130,246,.12);
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.document-action:hover {
+  background: rgba(59,130,246,.25);
+}
+
+.empty-state {
+  display: none;
+  padding: 35px 15px;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  body { padding: 12px; }
+
+  .header { padding: 16px; }
+
+  .document-card {
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .document-icon {
+    flex-basis: 38px;
+    height: 42px;
+  }
+
+  .document-info h3 { font-size: 13px; }
+
+  .document-action {
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  body { padding: 8px; }
+
+  .document-card { flex-wrap: wrap; }
+
+  .document-action {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main id="repository">
+
+  <header class="header">
+    <h1>Document Repository</h1>
+    <p>
+      Centralized document directory and archive.
+      Browse and access available reports and documentation.
+    </p>
+
+    <div class="header-meta">
+      <span>DOCUMENT ARCHIVE</span>
+      <span id="document-count">0 Documents</span>
+    </div>
+  </header>
+
+  <div class="search-box">
+    <input
+      type="search"
+      id="document-search"
+      placeholder="Search documents..."
+      aria-label="Search documents"
+    >
+  </div>
+
+  <span class="section-label">Available Documents</span>
+
+  <!-- ADD OR REMOVE DOCUMENT LINKS DIRECTLY HERE -->
+
+  <section class="document-list" id="document-list">
+
+    <article class="document-card">
+      <div class="document-icon">
+        WEB
+      </div>
+      <div class="document-info">
+        <h3>CWC Report</h3>
+        <p>Confidential CWC documentation.</p>
+      </div>
+      <a class="document-action"
+         href="/documents/cwc-reports/23-nov-2026">
+        Open Document
+      </a>
+    </article>
+
+    <!-- COPY THIS BLOCK TO ADD ANOTHER DOCUMENT
+
+    <article class="document-card">
+      <div class="document-icon">PDF</div>
+      <div class="document-info">
+        <h3>Document Title</h3>
+        <p>Document description.</p>
+      </div>
+      <a class="document-action"
+         href="/documents/cwc-reports/document.pdf">
+        Open Document
+      </a>
+    </article>
+
+    -->
+
+  </section>
+
+  <div class="empty-state" id="empty-state">
+    No matching documents found.
+  </div>
+
+  <footer class="footer">
+    Document Repository · Confidential Archive
+  </footer>
+
+</main>
+
+<script>
+const list = document.getElementById("document-list");
+const search = document.getElementById("document-search");
+const count = document.getElementById("document-count");
+const empty = document.getElementById("empty-state");
+
+const cards = [...list.querySelectorAll(".document-card")];
+
+function updateDocuments() {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const match = card.textContent.toLowerCase().includes(query);
+
+    card.hidden = !match;
+    if (match) visible++;
+  });
+
+  count.textContent =
+    `${visible} Document${visible !== 1 ? "s" : ""}`;
+
+  empty.style.display = visible ? "none" : "block";
+}
+
+search.addEventListener("input", updateDocuments);
+
+updateDocuments();
+</script>
+
+</body>
+</html>
