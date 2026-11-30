@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /documents/cwc-reports/
 
 Sitemap: https://union.cyberdeep.qzz.io/sitemap.xml
