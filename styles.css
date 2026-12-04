@@ -30,7 +30,7 @@ body {
   background: var(--paper);
 }
 
-body::-webkit-scrollbar {
+::-webkit-scrollbar {
   display: none;
 }
 
