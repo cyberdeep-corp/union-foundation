@@ -30,6 +30,10 @@ body {
   background: var(--paper);
 }
 
+body::-webkit-scrollbar {
+  display: none;
+}
+
 a {
   color: var(--blue);
 }
