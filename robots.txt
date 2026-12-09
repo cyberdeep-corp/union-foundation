@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /docs/
 
-Sitemap: https://union.cyberdeep.qzz.io/sitemap.xml
+Sitemap: https://cyberdeep.qzz.io/sitemap.xml
